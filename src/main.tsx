@@ -1,13 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
-import App from './App';
+import { App } from './App.js';
+import { AuthProvider } from './context/AuthContext.js';
+import { AccessibilityProvider } from './context/AccessibilityContext.js';
+import { OfflineSyncProvider } from './context/OfflineSyncContext.js';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    <OfflineSyncProvider>
+      <AccessibilityProvider>
+        <AuthProvider>
+          <App />
+        </AuthProvider>
+      </AccessibilityProvider>
+    </OfflineSyncProvider>
   </React.StrictMode>
 );
